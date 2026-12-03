@@ -204,6 +204,7 @@ impl Parser {
         options.extension.subscript = self.superscript;
         options.extension.footnotes = true;
         options.extension.description_lists = true;
+        options.parse.leave_footnote_definitions = true;
         if self.parse_frontmatter {
             options.extension.front_matter_delimiter = Some("---".to_owned());
         }
