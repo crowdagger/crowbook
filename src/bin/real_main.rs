@@ -68,6 +68,8 @@ pub fn try_main() -> Result<()> {
     if let Some(val) = lang {
         if val.starts_with("fr") {
             rust_i18n::set_locale("fr");
+        } else if val.starts_with("ar") {
+            rust_i18n::set_locale("ar");
         } else {
             rust_i18n::set_locale("en");
         }

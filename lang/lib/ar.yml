@@ -1,0 +1,314 @@
+ui:
+  parsing: جارٍ التحليل...
+  parsing_file: "جارٍ تحليل %{file}"
+  rendering: جارٍ التوليد...
+  rendering_format: جارٍ التوليد...
+  waiting: في الانتظار...
+  options: ضبط الخيارات
+  chapters: تحليل الفصول
+  processing: جارٍ المعالجة...
+  processing_file: "جارٍ معالجة %{file}..."
+  finished: انتهى
+  generated: "تم توليد %{path}"
+  error: خطأ
+error:
+  markdown: "خطأ في تحليل Markdown: %{error}"
+  config: "خطأ في تحليل ملف الإعداد: "
+  template: "خطأ في ترجمة القالب: %{template}"
+  render_error: "خطأ أثناء التوليد: "
+  zipper: "خطأ أثناء تعديل الملفات المؤقتة: "
+  bookoption: "خطأ في تحويل BookOption: "
+  invalid_option: "خطأ في الوصول إلى خيار الكتاب: "
+  syntect: "خطأ في تلوين الشيفرة: "
+  file_not_found: "تعذّر العثور على الملف '%{file}' الخاص بـ %{description}"
+  utf8_error: "خطأ UTF-8: %{error}"
+  initial: رمز نصي فارغ، تعذّر العثور على الحرف الاستهلالي
+  no_string: "%{s} ليس نصًا"
+  no_string_vector: "%{s} ليس قائمة نصوص"
+  no_path: "%{s} ليس مسارًا"
+  no_bool: "%{s} ليس قيمة منطقية"
+  no_char: "%{s} ليس حرفًا"
+  no_i32: "%{s} ليس عددًا من نوع i32"
+  no_f32: "%{s} ليس عددًا من نوع f32"
+  book_init: "خطأ في تهيئة الكتاب: تعذّر تعيين %{key} إلى %{value}: %{error}"
+  parse_book: |
+    "تعذّر تحليل %{file} كملف كتاب."
+    هل كنت تقصد تشغيل crowbook مع الوسيط --single؟
+  yaml_block: "كتلة YAML غير صالحة: %{error}"
+  yaml_hash: جزء YAML من الكتاب ليس جدول تجزئة صالحًا
+  chapter_whitspace: يجب ألا تحتوي أسماء ملفات الفصول على مسافات
+  no_chapter_name: "لم يُحدَّد اسم الفصل"
+  source: "تعذّرت قراءة المصدر: %{error}"
+  format_line: سطر تحديد رقم الفصل غير منسّق بشكل صحيح
+  chapter_number: "خطأ في تحليل رقم الفصل: %{error}"
+  part_number_line: سطر تحديد رقم الجزء غير منسّق بشكل صحيح
+  part_number: "خطأ في تحليل رقم الجزء: %{error}"
+  part_definition: عُثر على تعريف جزء غير صالح في قائمة الفصول
+  chapter_definition: عُثر على تعريف فصل غير صالح في قائمة الفصول
+  rendering: "خطأ في توليد %{name}: %{error}"
+  infer: "الإخراج إلى %{format} مضبوط على auto لكن تعذّر العثور على اسم ملف الكتاب لاستنتاجه"
+  support: "مولّد %{format} لا يدعم القيمة auto لمسار الإخراج"
+  unknown: "صيغة غير معروفة %{format}"
+  unknown_short: "صيغة غير معروفة"
+  utf8: "الملف %{file} يحتوي على UTF-8 غير صالح"
+  heading: "هذا الفصل الفرعي يحتوي على عنوان لا يقع بعد التعديل في النطاق الصحيح (%{n} بدلًا من [0-6])"
+  invalid_template: "قالب غير صالح '%{template}'"
+  read_file: "تعذّرت قراءة الملف '%{file}'"
+  compile_template: "تعذّرت ترجمة '%{template}': %{error}"
+  roman_numerals: "لا يمكن استخدام الأرقام الرومانية مع فصول رقمها صفر أو سالب (%{n})"
+  render_key: "تعذّر توليد `%{key}` للبيانات الوصفية:\n%{error}"
+  yaml_set: "تعذّر على كتلة YAML المضمّنة تعيين %{key} إلى %{value}: %{err}"
+  yaml_lang: "ملف Yaml للغة %{lang} لا يحتوي على جدول تجزئة"
+  yaml_translation: "تعذّر العثور على ترجمة %{key} في اللغة %{lang}"
+  yaml_translation_sring: "قيمة Yaml لـ %{key} في اللغة %{lang} ليست نصًا"
+  renderer:
+    no_output: هذا المولّد لا يدعم الإخراج التلقائي
+    file_creation: "تعذّر إنشاء الملف '%{file}': '%{err}"
+    write: "تعذّرت كتابة محتوى الكتاب في الملف '%{file}': %{err}"
+warn:
+  above: "تحذير: الكتاب يحتوي على الفصل '%{file}' في مجلد أعلى من ملف الكتاب، وقد يسبب هذا مشكلات"
+format:
+  image: صورة
+  markdown: ملف markdown
+  book: كتاب
+  book_chapter: فصل من الكتاب
+  html_single: HTML (صفحة مستقلة)
+  html_dir: HTML (صفحات متعددة)
+  tex: LaTeX
+  pdf: PDF
+  epub: EPUB
+  html_if: HTML (قصة تفاعلية)
+debug:
+  yaml_replace: "استبدلت كتلة YAML المضمّنة قيمة %{key} من %{old_val} إلى %{new_val}"
+  yaml_set: "عيّنت كتلة YAML المضمّنة %{key} إلى %{value}"
+  yaml_ignore: "تجاهل كتلة YAML:\n%{block}"
+  found_yaml_block: "عُثر على ما يشبه كتلة YAML:\n%{block}"
+  found_yaml_block2: "... لكن تحليلها كـ YAML لم ينجح ('%{error}')، لذا ستُعامَل كـ Markdown."
+msg:
+  attempting: "محاولة توليد %{format}..."
+  generated: "تم توليد %{format} بنجاح: %{path}"
+  generated_short: "تم توليد %{format} بنجاح"
+epub:
+  zip_command: "تعذّر تشغيل أمر zip، سيُستخدم مكتبة zip بدلًا منه"
+  cover: الغلاف
+  image_or_cover: صورة أو غلاف
+  resources: مورد إضافي من resources.files
+  ambiguous: "EPUB (%{source}): اكتُشف فصلان داخل ملف markdown نفسه."
+  ambiguous_invisible: "EPUB (%{source}): اكتُشف عنوانا فصلين داخل ملف markdown نفسه، في ملف لا تُعرض فيه عناوين الفصول أصلًا."
+  title_conflict: "EPUB ({source}): تعارض بين: %{title1} و%{title2}"
+  guess: "EPUB: تعذّر تخمين صيغة %{file} من امتداده. سيُفترض أنه png."
+html:
+  exist_not_dir: "%{path} موجود مسبقًا وليس مجلدًا"
+  delete_dir: "%{path} موجود مسبقًا، سيتم حذفه"
+  delete_dir_error: "خطأ في حذف المجلد %{path}: %{error}"
+  create_dir_error: "تعذّر إنشاء مجلد HTML %{path}: %{error}"
+  reading_image_error: "خطأ أثناء قراءة ملف الصورة %{file}: %{error}"
+  resource_error: "خطأ أثناء قراءة ملف المورد: %{error}"
+  create_file_error: "تعذّر إنشاء الملف %{file}: %{error}"
+  write_file_error: "تعذّرت الكتابة في الملف %{file}: %{error}"
+  write_error: "مشكلة أثناء كتابة HTML: %{error}"
+  dir_to_stream_error: "لا يمكن توليد مجلد HTML إلا إلى مسار، وليس إلى مجرى بيانات"
+  if_error: "مشكلة أثناء كتابة القصة التفاعلية: %{error}"
+  highlight: "rendering.highlight مضبوط على '%{value}'، وهي قيمة غير صالحة"
+  footer_template_error: "توليد قالب 'html.footer':\n%{error}"
+  header_template_error: "توليد قالب 'html.header':\n%{error}"
+latex:
+  attempting: "محاولة تشغيل LaTeX على الملف المولَّد"
+  image_error: "خطأ أثناء قراءة ملف الصورة: %{error}"
+  lang_error: "LaTeX: تعذّر العثور على مقابل tex للغة '%{lang}'، سيُستخدم الإنجليزية بدلًا منها"
+  lists: "عُثر على %{n} قوائم مرقّمة متداخلة، بينما لا يسمح LaTeX إلا بـ 4"
+  remote_image: "LaTeX (%{source}): يبدو أن الصورة '%{url}' ليست محلية؛ سيتم تجاهلها."
+  write_error: "مشكلة أثناء كتابة LaTeX: %{error}"
+parser:
+  ignore_html: "تجاهل كتلة HTML '%{block}'"
+resources:
+  non_local: "الموارد: الكتاب يتضمن صورة غير محلية %{file}، وقد يسبب هذا مشكلة في تضمينها بشكل صحيح."
+  no_ext: "الموارد: الكتاب يتضمن الصورة %{file} التي ليس لها امتداد"
+  read_error: "الموارد: تعذّرت قراءة الملف %{file}"
+  guess: "الموارد: تعذّر تخمين نوع mime للملف %{file}"
+  no_match: "الموارد: تعذّر العثور على مقابل داخل الكتاب للرابط %{file} أو %{new_from}"
+  read_file: "خطأ في قراءة الملف %{file}: %{error}"
+  no_path: "خطأ: %{path} ليس ملفًا ولا مجلدًا"
+stats:
+  no_advanced: "هذا الإصدار من crowbook مبني دون دعم الإحصاءات المتقدمة"
+  advanced: "لإحصاءات أكثر تفصيلًا، استخدم الخيار --verbose أو -v"
+  chapter: الفصل
+  chars: الأحرف
+  syllables: المقاطع
+  words: الكلمات
+  sentences: الجمل
+  chars_word: أحرف/كلمة
+  words_sentence: كلمات/جملة
+  flesch: مؤشر فليش للمقروئية
+  total: "الإجمالي:"
+syntax:
+  default_theme: "تعذّر تعيين سمة syntect إلى %{theme}، ستُستخدم السمة الافتراضية \"InspiredGitHub\""
+  valid_themes: "أسماء السمات الصالحة: %{themes}"
+  no_support: "crowbook مبني دون دعم syntect، لذا سيُعطَّل تلوين الشيفرة"
+zipper:
+  tmp_dir: "تعذّر إنشاء مجلد مؤقت في %{path}"
+  verboten: |
+    "الملف %{file} يشير إلى مسار مطلق أو إلى مجلد أعلى."
+    "هذا ممنوع لأنه يُفترض إنشاء ملف مؤقت داخل مجلد مؤقت."
+  write_error: "تعذّرت الكتابة في الملف المؤقت %{file}"
+  create_error: "تعذّر إنشاء الملف المؤقت %{file}"
+  command_output: "مخرجات الأمر %{name}:\n%{error}"
+  command_error: "فشل تشغيل الأمر '%{name}'"
+  command_result_error: "تعذّر فتح نتيجة الأمر %'{command}'\nمخرجات الأمر:\n%{output}'"
+  command_result_err: "تعذّر فتح نتيجة الأمر '%{command}'"
+  copy_error: "خطأ في نسخ الملف '%{file}'"
+  command_no_success: "لم ينتهِ %{command} بنجاح"
+opt:
+  metadata: البيانات الوصفية
+  add_metadata: بيانات وصفية إضافية
+  output_opt: خيارات الإخراج
+  output: تحديد قائمة بصيغ الإخراج المراد توليدها
+  render: خيارات التوليد
+  special: خيارات خاصة
+  html: خيارات HTML
+  html_single: خيارات HTML المستقل
+  html_dir: خيارات HTML متعدد الملفات
+  html_if: خيارات HTML للقصة التفاعلية
+  epub: خيارات EPUB
+  tex: خيارات LaTeX
+  resources: خيارات الموارد
+  input: خيارات الإدخال
+  crowbook: خيارات Crowbook
+  deprecated: خيارات مهملة
+  author: مؤلف الكتاب
+  title: عنوان الكتاب
+  lang: لغة الكتاب
+  subject: موضوع الكتاب (يُستخدم في بيانات EPUB الوصفية)
+  description: وصف الكتاب (يُستخدم في بيانات EPUB الوصفية)
+  cover: مسار غلاف الكتاب
+  subtitle: العنوان الفرعي للكتاب
+  license: ترخيص الكتاب
+  version: إصدار الكتاب
+  date: تاريخ مراجعة الكتاب
+  autograph: إهداء
+  output_epub: اسم ملف الإخراج لتوليد EPUB
+  output_html: اسم ملف الإخراج لتوليد HTML
+  output_tex: اسم ملف الإخراج لتوليد LaTeX
+  output_pdf: اسم ملف الإخراج لتوليد PDF
+  output_if: اسم ملف الإخراج لتوليد قصة HTML تفاعلية
+  output_html_dir: اسم مجلد الإخراج لتوليد HTML
+  output_base_path: المجلد الذي ستُكتب فيه ملفات الإخراج هذه
+  rendering_highlight: "هل تُلوَّن كتل الشيفرة وكيف. القيم الممكنة: \"syntect\" (الافتراضية، تُنفَّذ وقت التشغيل)، \"highlight.js\" (لـ HTML فقط، تستخدم Javascript)، \"none\""
+  rendering_highlight_theme: "سمة تلوين الشيفرة (إذا كان rendering.highlight مضبوطًا على 'syntect')"
+  rendering_initials: "استخدام حرف استهلالي مزخرف ('lettrines') لأول حرف في الفصل"
+  inline_toc: عرض جدول المحتويات داخل المستند
+  toc_name: اسم جدول المحتويات إذا عُرض داخل المستند
+  num_depth: "أقصى مستوى للعناوين المرقّمة (0: بلا ترقيم، 1: الفصول فقط، ...، 6: الكل)"
+  part: "التسمية المستخدمة للأجزاء (أو 'الكتب'، 'الحلقات'، ...)"
+  chapter: التسمية المستخدمة للفصول
+  chapter_template: نمط تسمية الفصول في جدول المحتويات
+  part_template: نمط تسمية الأجزاء في جدول المحتويات
+  roman_numeral_parts: عند التفعيل، تُعرض أرقام الأجزاء بالأرقام الرومانية
+  roman_numerals_chapters: عند التفعيل، تُعرض أرقام الفصول بالأرقام الرومانية
+  reset_counter: عند التفعيل، يُعاد ترقيم الفصول في بداية كل جزء
+  import: استيراد ملف إعداد كتاب آخر
+  html_icon: مسار أيقونة تُستخدم لملف أو ملفات HTML
+  html_header: ترويسة مخصصة تُعرض في بداية ملف أو ملفات HTML
+  html_footer: تذييل مخصص يُعرض في نهاية ملف أو ملفات HTML
+  html_css: مسار ورقة أنماط لتوليد HTML
+  html_css_add: شيفرة CSS مضمّنة تُضاف إلى قالب ورقة الأنماط
+  css_colors: مسار ورقة أنماط لألوان HTML
+  html_js: مسار ملف javascript
+  css_print: مسار ورقة أنماط الطباعة لتوليد HTML
+  highlight_js: تعيين إصدار من highlight.js غير الإصدار المضمّن
+  highlight_css: تعيين سمة CSS لـ highlight.js غير السمة الافتراضية
+  side_notes: عرض الحواشي كملاحظات جانبية في HTML/Epub (تجريبي)
+  nb_spaces: استبدال مسافات يونيكود غير القابلة للكسر بكيانات HTML وCSS
+  nb_spaces_tex: استبدال مسافات يونيكود غير القابلة للكسر بشيفرة TeX
+  one_chapter: عرض فصل واحد فقط في كل مرة (مع زر لعرض الكل)
+  single_html: مسار قالب HTML لملف HTML المستقل
+  single_js: مسار ملف javascript
+  if_js: مسار ملف javascript
+  if_new_turn: شيفرة Javascript تُشغَّل في بداية كل مقطع
+  if_end_turn: شيفرة Javascript تُشغَّل في نهاية كل مقطع
+  if_new_game: "شيفرة Javascript تُشغَّل في بداية كل 'لعبة'"
+  html_chapter_template: قالب مضمّن لتنسيق فصول HTML
+  html_part_template: قالب مضمّن لتنسيق أجزاء HTML
+  html_dir_template: مسار قالب HTML لـ HTML متعدد الملفات
+  epub_ver: إصدار EPUB المراد توليده (2 أو 3)
+  epub_css: مسار ورقة أنماط لـ EPUB
+  epub_css_add: شيفرة CSS مضمّنة تُضاف إلى قالب ورقة أنماط EPUB
+  chapter_xhtml: مسار قالب xhtml لكل فصل
+  titlepage_xhtml: مسار قالب xhtml لصفحة العنوان
+  epub_toc: "إضافة 'العنوان' و(إن وُجد) 'الغلاف' إلى جدول محتويات EPUB"
+  tex_links: إضافة حواشٍ لروابط URL لتكون مقروءة عند الطباعة
+  tex_pageref: "قالب (لا يمكنك استخدام إلا المعامل '<<key>>') للحاشية (أو غيرها) التي تعرض صفحة الرابط"
+  tex_command: أمر LaTeX المستخدم لتوليد PDF
+  tex_tmpl: مسار ملف قالب LaTeX
+  tex_tmpl_add: شيفرة مضمّنة تُضاف إلى قالب LaTeX
+  tex_cover: "إضافة الغلاف إلى ملف LaTeX/PDF"
+  tex_class: صنف LaTeX المستخدم
+  tex_title: عند التفعيل، يُولَّد عنوان باستخدام \\maketitle
+  tex_paper_size: تحديد حجم الصفحة
+  tex_margin_left: "تحديد الهامش الأيسر (مع صنف book يتبادل الهامشان الأيسر والأيمن في الصفحات الفردية، لذا القيمة الافتراضية 1.5cm لصنف book و2cm لغيره)"
+  tex_margin_right: "تحديد الهامش الأيمن (مع صنف book يتبادل الهامشان الأيسر والأيمن في الصفحات الفردية، لذا القيمة الافتراضية 2.5cm لصنف book و2cm لغيره)"
+  tex_margin_top: تحديد الهامش العلوي
+  tex_margin_bottom: تحديد الهامش السفلي
+  tex_font_size: تحديد حجم خط latex (بالنقاط، تُقبل القيم 10 (الافتراضية) أو 11 أو 12)
+  tex_hyperref: عند التعطيل، لا تُبحث عن المراجع داخل المستند
+  tex_stdpage: "عند التفعيل، تُستخدم حزمة 'stdpage' لتنسيق المخطوطة وفق المعايير"
+  rs_files: قائمة ملفات مفصولة بمسافات لتضمينها في ملف EPUB مثلًا؛ مفيدة لتضمين الخطوط
+  rs_out: المسارات التي تُنسخ إليها الموارد الإضافية في ملف EPUB أو مجلد HTML
+  rs_base: مسار البحث عن الموارد (في شجرة المصدر). افتراضيًا تكون الروابط والصور نسبية لملف Markdown، وإن ضُبط هذا الخيار فستكون نسبية لهذا المسار.
+  rs_links: تعيين المسار الأساسي للروابط فقط. لا فائدة منه إذا ضُبط resources.base_path
+  rs_img: تعيين المسار الأساسي للصور فقط. لا فائدة منه إذا ضُبط resources.base_path
+  rs_base_files: تعيين المسار الأساسي للملفات الإضافية فقط. لا فائدة منه إذا ضُبط resources.base_path.
+  rs_tmpl: تعيين المسار الأساسي لملفات القوالب فقط. لا فائدة منه إذا ضُبط resources.base_path
+  autoclean: تفعيل التنظيف الطباعي لملف markdown المُدخل أو تعطيله حسب اللغة
+  smart: عند التفعيل، تُستبدل علامات الاقتباس المستقيمة بعلامات مقوّسة
+  dashes: "عند التفعيل، تُستبدل '--' بشرطة قصيرة ('–') و'---' بشرطة طويلة ('—')"
+  guillemets: "عند التفعيل، تُستبدل '<<' و'>>' بعلامتي التنصيص الفرنسيتين ('«' و'»')"
+  superscript: "عند التفعيل، يُدعم النص المرتفع والمنخفض باستخدام الصيغتين foo^up^ وbar~down~ على التوالي."
+  yaml: تفعيل كتل YAML المضمّنة أو تعطيلها لتجاوز الخيارات المضبوطة في ملف الإعداد
+  html_as_text: معاملة كتل HTML كنص. يمنع هذا اعتبار <foo> شيفرة HTML وتجاهلها.
+  files_mean_chapters: "اعتبار كل ملف جديد فصلًا جديدًا دائمًا، حتى لو لم يتضمن عنوانًا (الافتراضي: للفصول المرقّمة فقط)"
+  tmp_dir: "المسار الذي يُنشأ فيه مجلد مؤقت (الافتراضي: نتيجة std::env::temp_dir() في Rust)"
+  zip: "الأمر المستخدم لضغط الملفات (لـ EPUB/ODT)"
+  tex_theme: "عند الضبط، تُعيَّن سمة تلوين الشيفرة لإخراج LaTeX/PDF (syntect فقط)"
+  html_theme: عند الضبط، تُعيَّن سمة تلوين الشيفرة لإخراج HTML (syntect فقط)
+  epub_theme: عند الضبط، تُعيَّن سمة تلوين الشيفرة لإخراج EPUB (syntect فقط)
+  renamed: أُعيدت تسميته
+  removed: أُزيل
+  ill_formatted: "نص OPTIONS غير منسّق بشكل صحيح: نوع غير معروف %{opption_type}'"
+  expected_string: "يُتوقع نص كمفتاح، لكن وُجد %{key}"
+  expected_strings: "يُتوقع وجود نصوص فقط في القائمة للمفتاح %{key}، لكن وُجد %{value}"
+  expected_string_value: "يُتوقع نص كقيمة للمفتاح %{key}، لكن وُجد %{value}"
+  format_not_recognized: "صيغة الإخراج %{format} للمفتاح %{key} غير معروفة"
+  expected_list: "يُتوقع قائمة كقيمة للمفتاح %{key}، لكن وُجد %{value}"
+  invalid_utf8: "مسار '%{value}' يحتوي على شيفرة UTF-8 غير صالحة"
+  expected_char: "تعذّر تحليل '%{value}' كحرف: لا يحتوي على حرف واحد بالضبط"
+  expected_char_value: "يُتوقع نص يحتوي على حرف واحد كقيمة للمفتاح '%{key}'، لكن وُجد %{value}"
+  expected_bool: "يُتوقع قيمة منطقية للمفتاح '%{key}'، لكن وُجد %{value}"
+  expected_int: "يُتوقع عدد صحيح للمفتاح '%{key}'، لكن وُجد %{value}"
+  expected_float: "تعذّر تحليل '%{value}' كعدد عشري للمفتاح '%{key}'"
+  warn_deprecated: "'%{old_key}' مهمل، ويجب الآن استخدام '%{new_key}'"
+  err_deprecated: "المفتاح '%{key}' مهمل."
+  unrecognized: "مفتاح غير معروف '%{key}'"
+  one_yaml: "القيمة '%{value}' للمفتاح '%{key}' لا تحتوي على قيمة YAML واحدة فقط"
+  yaml_value: "تعذّر تحليل '%{value}' كقيمة YAML صالحة"
+  miss_key: "الخيار '%{key}' غير موجود"
+  curr_dir: تعذّر الحصول على المجلد الحالي
+  not_set: غير مضبوط
+  option_description_md: |
+    "- **`%{key}`**"
+    "- **النوع**: %{option_type}"
+    "- **القيمة الافتراضية**: `%{default}`"
+    "- %{comment}\n""
+ty:
+  type: "النوع:"
+  default: "الافتراضي:"
+  bool: منطقية
+  float: عدد عشري
+  int: عدد صحيح
+  char: حرف
+  str: نص
+  path: مسار
+  tpl: مسار قالب
+  meta: بيانات وصفية
+  strvec: قائمة نصوص
+  alias: مهمل
