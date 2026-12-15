@@ -8,6 +8,7 @@ unreleased
 * Fix a bug when a paragraph was empty
 * Fix LaTeX handling of `resources.files`
 * Fix footnote placement
+* Add Arabic translation (document strings, library and command-line messages).
 
 0.17.0 (2025-06-03)
 ---------------

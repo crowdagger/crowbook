@@ -1,0 +1,68 @@
+msg:
+  autograph: "أدخل الإهداء:"
+  default_book: |
+    "author: اسمك"
+    "title: عنوان كتابك"
+    "lang: ar"
+
+    "## صيغ الإخراج"
+
+    "# أزل علامة التعليق واملأ القيمة لتوليد الملفات"
+    "# output.html: some_file.html"
+    "# output.epub: some_file.epub"
+    "# output.pdf: some_file.pdf"
+
+    "# أو أزل علامة التعليق عن السطر التالي لتوليد ملفات PDF وHTML وEPUB باسم هذا الملف"
+    "# output: [pdf, epub, html]"
+
+    "# أزل علامة التعليق واملأ القيمة لتعيين صورة الغلاف (لملف EPUB)"
+    "# cover: some_cover.png"
+  chapter_list: "\n## قائمة الفصول\n"
+  created: "تم إنشاء %{file}، ويبقى عليك الآن إكماله!"
+cmd:
+  about: يحوّل كتاب Markdown إلى EPUB أو PDF أو HTML.
+  single: استخدام ملف Markdown واحد بدل ملف إعداد الكتاب
+  emoji: فرض استخدام الرموز التعبيرية حتى لو لم تعمل على نظامك
+  verbose: طباعة التحذيرات أثناء التحليل والتوليد
+  quiet: عدم طباعة رسائل المعلومات والأخطاء
+  create: إنشاء كتاب جديد من ملفات Markdown موجودة
+  autograph: طلب إهداء لهذا الكتاب
+  output: تحديد ملف الإخراج
+  lang: تعيين لغة واجهة Crowbook
+  to: توليد صيغة محددة
+  set: تعيين قائمة من خيارات الكتاب
+  no_fancy: تعطيل الواجهة المزخرفة
+  list_options: عرض كل الخيارات الممكنة
+  list_options_md: عرض كل الخيارات الممكنة بتنسيق Markdown
+  template: طباعة المحتوى الافتراضي لقالب
+  book: ملف إعداد الكتاب، أو ملف Markdown عند الاستدعاء مع --single
+  stats: طباعة بعض إحصاءات المشروع
+clap:
+  template: |
+    
+    {bin} {version} من تأليف {author}
+    {about}
+      
+    الاستخدام:
+        {usage}
+
+    الخيارات:
+    {options}
+
+    الوسائط:
+    {positionals}
+    
+error:
+  invalid_template: "%{template} ليس اسم قالب صالحًا"
+  no_file: |
+    يجب تمرير اسم ملف إعداد الكتاب.
+    لمزيد من المعلومات جرّب --help.
+  autograph: تعذّرت قراءة الإهداء من الإدخال القياسي
+  occurred: "انتهى Crowbook بنجاح، لكن وقعت الأخطاء التالية:"
+  warning: تحذير
+  error: خطأ
+  odd_number: |
+    مُرّر عدد فردي من الوسائط إلى --set، بينما يتطلب
+    قائمة من أزواج المفاتيح والقيم.
+  set_key: "خطأ في تعيين المفتاح %{key}: %{error}"
+  create: "تعذّر إنشاء الملف %{file}: الملف موجود مسبقًا!"
