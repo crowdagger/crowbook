@@ -189,17 +189,17 @@ See the
     </td></tr>
 <tr>
     <td align="center">
-        <a href="https://github.com/dkotrada">
-            <img src="https://avatars.githubusercontent.com/u/698296?v=4" width="100;" alt="dkotrada"/>
-            <br />
-            <sub><b>Alfa</b></sub>
-        </a>
-    </td>
-    <td align="center">
         <a href="https://github.com/hfiguiere">
             <img src="https://avatars.githubusercontent.com/u/114441?v=4" width="100;" alt="hfiguiere"/>
             <br />
             <sub><b>Hubert Figuière</b></sub>
+        </a>
+    </td>
+    <td align="center">
+        <a href="https://github.com/dkotrada">
+            <img src="https://avatars.githubusercontent.com/u/698296?v=4" width="100;" alt="dkotrada"/>
+            <br />
+            <sub><b>Alfa</b></sub>
         </a>
     </td>
     <td align="center">
@@ -286,6 +286,13 @@ See the
             <img src="https://avatars.githubusercontent.com/u/9087854?v=4" width="100;" alt="AA-Turner"/>
             <br />
             <sub><b>Adam Turner</b></sub>
+        </a>
+    </td>
+    <td align="center">
+        <a href="https://github.com/A-AL-ANAZI">
+            <img src="https://avatars.githubusercontent.com/u/149819669?v=4" width="100;" alt="A-AL-ANAZI"/>
+            <br />
+            <sub><b>ABDULLAH</b></sub>
         </a>
     </td></tr>
 </table>
