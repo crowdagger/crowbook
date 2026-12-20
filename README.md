@@ -351,7 +351,7 @@ See [ChangeLog](ChangeLog.md).
 
 ## Contributing
 
-See [how you can contribute to Crowbook](guide/08_contributing.md).
+Please do not send any PR containing any AI-generated code.
 
 If you find this project useful, you can also support its author by
 [making a Paypal donation](https://www.paypal.me/crowdagger).
