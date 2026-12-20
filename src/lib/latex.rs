@@ -421,7 +421,12 @@ impl<'a> Renderer for LatexRenderer<'a> {
                         self.first_letter = true;
                     }
                 }
-                Ok(format!("{}\n\n", self.render_vec(vec)?))
+                let tokens = if self.escape {
+                    self.book.quoted_emphasis(vec)
+                } else {
+                    Cow::Borrowed(vec.as_slice())
+                };
+                Ok(format!("{}\n\n", self.render_vec(&tokens)?))
             }
             Token::Header(n, ref vec) => {
                 let mut content = String::new();

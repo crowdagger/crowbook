@@ -1057,6 +1057,10 @@ impl<'a> Book<'a> {
         self.cleaner.clean(text.into())
     }
 
+    pub(crate) fn quoted_emphasis<'s>(&self, tokens: &'s [Token]) -> Cow<'s, [Token]> {
+        self.cleaner.quoted_emphasis(tokens)
+    }
+
     /// Returns a template
     ///
     /// Returns the default one if no option was set, or the one set by the user.

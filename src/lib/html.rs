@@ -466,7 +466,12 @@ impl<'a> HtmlRenderer<'a> {
                 } else {
                     ""
                 };
-                let content = this.render_vec(vec)?;
+                let tokens = if this.as_ref().verbatim {
+                    Cow::Borrowed(vec.as_slice())
+                } else {
+                    this.as_ref().book.quoted_emphasis(vec)
+                };
+                let content = this.render_vec(&tokens)?;
                 this.as_mut().current_par += 1;
                 let par = this.as_ref().current_par;
                 Ok(format!("<p id = \"para-{par}\"{class}>{content}</p>\n"))

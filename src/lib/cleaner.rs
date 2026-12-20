@@ -17,6 +17,7 @@
 
 //! This module contains the `Cleaner` traits and various implementations of it.
 
+use crate::token::Token;
 use crowbook_text_processing::clean;
 use crowbook_text_processing::FrenchFormatter;
 use std::borrow::Cow;
@@ -40,6 +41,11 @@ pub trait Cleaner: Sync {
     /// * `str`: the string that must be cleaned
     fn clean<'a>(&self, str: Cow<'a, str>) -> Cow<'a, str> {
         str
+    }
+
+    /// Clean matching delimiters split from the text by inline emphasis.
+    fn quoted_emphasis<'a>(&self, tokens: &'a [Token]) -> Cow<'a, [Token]> {
+        Cow::Borrowed(tokens)
     }
 }
 
@@ -76,6 +82,70 @@ impl Cleaner for Default {
         }
         s
     }
+
+    fn quoted_emphasis<'a>(&self, tokens: &'a [Token]) -> Cow<'a, [Token]> {
+        let mut result = Cow::Borrowed(tokens);
+        if !self.params.smart_quotes {
+            return result;
+        }
+        for (i, window) in tokens.windows(3).enumerate() {
+            let [Token::Str(left), Token::Emphasis(span) | Token::Strong(span), Token::Str(right)] = window
+            else {
+                continue;
+            };
+            let Some(mark @ ('"' | '\'')) = left.chars().next_back() else {
+                continue;
+            };
+            // A single mark between two inline nodes is not an unambiguous
+            // delimiter for either one; its other neighbour is outside this window.
+            if !right.starts_with(mark)
+                || (left.len() == 1 && i > 0)
+                || (right.len() == 1 && i + 3 < tokens.len())
+            {
+                continue;
+            }
+
+            // Use the same quote and apostrophe rules as unformatted prose. Only
+            // transfer the two delimiters, never replace the original inline tree.
+            let mut plain = left.clone();
+            if !append_emphasis_text(span, &mut plain) {
+                continue;
+            }
+            let open = left.chars().count() - 1;
+            let close = plain.chars().count();
+            plain.push_str(right);
+            let smart = clean::quotes(plain);
+            let mut chars = smart.chars();
+            let (opening, closing) = match mark {
+                '"' => ('“', '”'),
+                _ => ('‘', '’'),
+            };
+            if chars.nth(open) == Some(opening) && chars.nth(close - open - 1) == Some(closing) {
+                let out = result.to_mut();
+                if let Token::Str(left) = &mut out[i] {
+                    left.pop();
+                    left.push(opening);
+                }
+                if let Token::Str(right) = &mut out[i + 2] {
+                    right.replace_range(..1, &closing.to_string());
+                }
+            }
+        }
+        result
+    }
+}
+
+// Non-prose inline elements (e.g. code and link destinations) are not
+// input to the quote cleaner.
+fn append_emphasis_text(tokens: &[Token], text: &mut String) -> bool {
+    tokens.iter().all(|token| match token {
+        Token::Str(s) => {
+            text.push_str(s);
+            true
+        }
+        Token::Emphasis(inner) | Token::Strong(inner) => append_emphasis_text(inner, text),
+        _ => false,
+    })
 }
 
 /// Implementation for french 'cleaning'
