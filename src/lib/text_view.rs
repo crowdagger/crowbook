@@ -39,7 +39,8 @@ where
         | Token::Table(..)
         | Token::TableHead(..)
         | Token::TableRow(..)
-        | Token::TableCell(..) => f(""),
+        | Token::TableCell(..)
+        | Token::AlignedTableCell(..) => f(""),
 
         _ => traverse_vec(token.inner().unwrap(), f, add),
     }

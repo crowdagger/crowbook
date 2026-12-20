@@ -26,6 +26,14 @@ pub enum Data {
     Repetition(String),
 }
 
+/// Explicit horizontal alignment of a Markdown table column.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TableAlignment {
+    Left,
+    Center,
+    Right,
+}
+
 /// A single token representing a Markdown element.
 ///
 /// A Markdown document is, thus, a Vec of `Token`s.
@@ -84,8 +92,10 @@ pub enum Token {
     TableHead(Vec<Token>),
     /// Row of a table, contains `TableCell`s
     TableRow(Vec<Token>),
-    /// Cell of a table
+    /// Cell of a table with no explicit column alignment.
     TableCell(Vec<Token>),
+    /// Cell in a column with an explicit alignment marker (e.g. `---:`).
+    AlignedTableCell(TableAlignment, Vec<Token>),
 
     /// A footnote reference, only contains the identifier of the footnote
     FootnoteReference(String),
@@ -139,6 +149,7 @@ impl Token {
             | TableHead(ref v)
             | TableRow(ref v)
             | TableCell(ref v)
+            | AlignedTableCell(_, ref v)
             | FootnoteDefinition(_, ref v)
             | Link(_, _, ref v)
             | Image(_, _, ref v)
@@ -177,6 +188,7 @@ impl Token {
             | TableHead(ref mut v)
             | TableRow(ref mut v)
             | TableCell(ref mut v)
+            | AlignedTableCell(_, ref mut v)
             | FootnoteDefinition(_, ref mut v)
             | Link(_, _, ref mut v)
             | Image(_, _, ref mut v)
@@ -226,6 +238,7 @@ impl Token {
                 | Token::TableRow(..)
                 | Token::FootnoteDefinition(..)
                 | Token::TableCell(..)
+                | Token::AlignedTableCell(..)
                 | Token::Item(..)
                 | Token::BlockQuote(..)
         )

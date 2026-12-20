@@ -25,7 +25,7 @@ use crate::parser::Parser;
 use crate::renderer::Renderer;
 use crate::resource_handler::ResourceHandler;
 use crate::syntax::Syntax;
-use crate::token::Token;
+use crate::token::{TableAlignment, Token};
 use crate::text_view;
 
 use std::borrow::Cow;
@@ -602,9 +602,15 @@ impl<'a> HtmlRenderer<'a> {
                 this.render_vec(vec)?
             )),
             Token::TableRow(ref vec) => Ok(format!("<tr>\n{}</tr>\n", this.render_vec(vec)?)),
-            Token::TableCell(ref vec) => {
+            Token::TableCell(ref vec) | Token::AlignedTableCell(_, ref vec) => {
                 let tag = if this.as_ref().table_head { "th" } else { "td" };
-                Ok(format!("<{tag}>{}</{tag}>", this.render_vec(vec)?))
+                let style = match token {
+                    Token::AlignedTableCell(TableAlignment::Left, _) => r#" style="text-align: left""#,
+                    Token::AlignedTableCell(TableAlignment::Center, _) => r#" style="text-align: center""#,
+                    Token::AlignedTableCell(TableAlignment::Right, _) => r#" style="text-align: right""#,
+                    _ => "",
+                };
+                Ok(format!("<{tag}{style}>{}</{tag}>", this.render_vec(vec)?))
             }
             Token::TableHead(ref vec) => {
                 this.as_mut().table_head = true;

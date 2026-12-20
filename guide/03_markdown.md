@@ -30,7 +30,8 @@ will render as
 | Terry Pratchett    | Hogfather                  |
 | George Martin      | A Dance with Dragons       |
 
-> Crowbook doesn't currently support specifying column alignment.
+To align a column, add colons to its separator: `:---` for left, `:---:` for center,
+or `---:` for right. An unmarked column keeps the default alignment for that format.
 
 ## Footnotes
 

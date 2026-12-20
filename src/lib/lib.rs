@@ -121,7 +121,7 @@ pub use renderer::Renderer;
 pub use resource_handler::ResourceHandler;
 pub use stats::Stats;
 pub use token::Data;
-pub use token::Token;
+pub use token::{TableAlignment, Token};
 
 rust_i18n::i18n!("lang/lib", fallback="en");
 

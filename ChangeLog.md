@@ -9,6 +9,7 @@ unreleased
 * Fix LaTeX handling of `resources.files`
 * Fix footnote placement
 * Add Arabic translation (document strings, library and command-line messages).
+* Respect Markdown column alignment in HTML, EPUB and LaTeX tables.
 
 0.17.0 (2025-06-03)
 ---------------

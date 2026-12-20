@@ -24,7 +24,7 @@ use crate::renderer::Renderer;
 use crate::resource_handler::ResourceHandler;
 use crate::resource_handler;
 use crate::syntax::Syntax;
-use crate::token::Token;
+use crate::token::{TableAlignment, Token};
 use crate::zipper::Zipper;
 
 
@@ -638,8 +638,17 @@ impl<'a> Renderer for LatexRenderer<'a> {
             )),
             Token::Table(n, ref vec) => {
                 let mut cols = String::new();
-                for _ in 0..n {
-                    cols.push_str("|X");
+                let header = match vec.first() {
+                    Some(Token::TableHead(cells)) => cells.as_slice(),
+                    _ => &[],
+                };
+                for i in 0..n {
+                    cols.push_str(match header.get(i as usize) {
+                        Some(Token::AlignedTableCell(TableAlignment::Left, _)) => r"|>{\raggedright\arraybackslash}X",
+                        Some(Token::AlignedTableCell(TableAlignment::Center, _)) => r"|>{\centering\arraybackslash}X",
+                        Some(Token::AlignedTableCell(TableAlignment::Right, _)) => r"|>{\raggedleft\arraybackslash}X",
+                        _ => "|X",
+                    });
                 }
                 cols.push('|');
                 Ok(format!(
@@ -664,7 +673,7 @@ impl<'a> Renderer for LatexRenderer<'a> {
                 }
                 Ok(res)
             }
-            Token::TableCell(ref vec) => self.render_vec(vec),
+            Token::TableCell(ref vec) | Token::AlignedTableCell(_, ref vec) => self.render_vec(vec),
         }
     }
 }

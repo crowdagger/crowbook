@@ -17,7 +17,7 @@
 
 use crate::book::Book;
 use crate::error::{Error, Result, Source};
-use crate::token::Token;
+use crate::token::{TableAlignment, Token};
 
 use std::convert::AsRef;
 use std::fs::File;
@@ -374,7 +374,22 @@ impl Parser {
             }
             NodeValue::Table(ref aligns) => {
                 self.features.table = true;
-                // TODO: actually use alignments)
+                for row in &mut inner {
+                    if let Token::TableHead(cells) | Token::TableRow(cells) = row {
+                        for (cell, align) in cells.iter_mut().zip(&aligns.alignments) {
+                            use comrak::nodes::TableAlignment as MarkdownAlignment;
+                            let align = match align {
+                                MarkdownAlignment::Left => TableAlignment::Left,
+                                MarkdownAlignment::Center => TableAlignment::Center,
+                                MarkdownAlignment::Right => TableAlignment::Right,
+                                MarkdownAlignment::None => continue,
+                            };
+                            if let Token::TableCell(content) = cell {
+                                *cell = Token::AlignedTableCell(align, mem::take(content));
+                            }
+                        }
+                    }
+                }
                 vec![Token::Table(aligns.alignments.len() as i32, inner)]
             }
             NodeValue::HeexBlock(_) |
