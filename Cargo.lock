@@ -503,9 +503,9 @@ checksum = "b5320ae4c3782150d900b79807611a59a99fc9a1d61d686faafc24b93fc8d7ca"
 
 [[package]]
 name = "epub-builder"
-version = "0.8.3"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8598e641a211c4e43dbef0872e7fa2455c739d6eabd3456967b47a7f8923cb49"
+checksum = "31e2126a0f18bf79e86f24b6b0e55b85f602dcb8f526c841aeb4e9259cd87af6"
 dependencies = [
  "chrono",
  "html-escape",
